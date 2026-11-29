@@ -51,6 +51,8 @@ services:
     environment:
       VITE_API_URL: http://localhost:8080
       VITE_AI_URL: http://localhost:8000
+      VITE_PROXY_API_URL: http://backend:8080
+      VITE_PROXY_AI_URL: http://ai-engine:8000
     depends_on:
       - backend
     volumes:

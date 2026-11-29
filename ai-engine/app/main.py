@@ -130,7 +130,7 @@ async def query_codebase(query: CodebaseQuery):
     """Query the codebase using natural language"""
     try:
         # Search for relevant code sections
-        relevant_chunks = vector_store.similarity_search(query.repo_id, query.query)
+        relevant_chunks = vector_store.similarity_search(query.repo_id, query.query, k=10)
 
         # Process with LLM
         response = llm_processor.process_query(query.query, relevant_chunks)

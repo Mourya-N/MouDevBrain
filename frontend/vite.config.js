@@ -7,11 +7,11 @@ export default defineConfig({
         port: 3000,
         proxy: {
             '/api': {
-                target: 'http://127.0.0.1:8080',
+                target: process.env.VITE_PROXY_API_URL || 'http://127.0.0.1:8080',
                 changeOrigin: true,
             },
             '/ai': {
-                target: 'http://127.0.0.1:8000',
+                target: process.env.VITE_PROXY_AI_URL || 'http://127.0.0.1:8000',
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/ai/, '')
             }
